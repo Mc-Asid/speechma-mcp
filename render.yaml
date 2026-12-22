@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: speechma-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: SPEECHMA_API_KEY
+        sync: false
+      - key: MCP_ACCESS_TOKEN
+        sync: false
